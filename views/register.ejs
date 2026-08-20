@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Register - Secure Login System</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="card">
+    <h1>Create account</h1>
+    <p class="subtitle">Register for a new secure account</p>
+
+    <% if (errors && errors.length > 0) { %>
+      <ul class="error-list">
+        <% errors.forEach(function(e) { %>
+          <li><%= e.msg %></li>
+        <% }); %>
+      </ul>
+    <% } %>
+
+    <form method="POST" action="/register">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" value="<%= oldInput.username || '' %>" required />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" value="<%= oldInput.email || '' %>" required />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required />
+
+      <label for="confirmPassword">Confirm Password</label>
+      <input type="password" id="confirmPassword" name="confirmPassword" required />
+
+      <button type="submit">Register</button>
+    </form>
+
+    <p class="footer-link">Already have an account? <a href="/login">Log in</a></p>
+  </div>
+</body>
+</html>

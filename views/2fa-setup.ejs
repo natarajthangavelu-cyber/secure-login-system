@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Set up 2FA - Secure Login System</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="card">
+    <h1>Set up Two-Factor Authentication</h1>
+    <p class="subtitle">Scan the QR code with Google Authenticator, Authy, or a similar app.</p>
+
+    <% if (error) { %>
+      <div class="error"><%= error %></div>
+    <% } %>
+
+    <% if (!qrCode && !secret) { %>
+      <form method="POST" action="/setup-2fa">
+        <button type="submit">Generate QR Code</button>
+      </form>
+    <% } else { %>
+      <% if (qrCode) { %>
+        <div class="qr-box">
+          <img src="<%= qrCode %>" alt="2FA QR Code" width="200" height="200" />
+        </div>
+      <% } %>
+      <p class="subtitle">Or enter this code manually:</p>
+      <div class="secret-code"><%= secret %></div>
+
+      <form method="POST" action="/confirm-2fa">
+        <label for="token">Enter the 6-digit code from your app</label>
+        <input type="text" id="token" name="token" maxlength="6" pattern="[0-9]{6}" required />
+        <button type="submit">Confirm & Enable 2FA</button>
+      </form>
+    <% } %>
+
+    <p class="footer-link"><a href="/dashboard">Back to dashboard</a></p>
+  </div>
+</body>
+</html>

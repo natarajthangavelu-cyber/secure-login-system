@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard - Secure Login System</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="card">
+    <h1>Hi, <%= user.username %> 👋</h1>
+    <p class="subtitle">You're logged in securely.</p>
+
+    <p>
+      Two-Factor Authentication:
+      <% if (user.twofa_enabled) { %>
+        <span class="badge">Enabled</span>
+      <% } else { %>
+        <span class="badge off">Disabled</span>
+      <% } %>
+    </p>
+
+    <% if (!user.twofa_enabled) { %>
+      <form method="GET" action="/setup-2fa">
+        <button type="submit">Enable 2FA</button>
+      </form>
+    <% } else { %>
+      <form method="POST" action="/disable-2fa">
+        <button type="submit" class="danger">Disable 2FA</button>
+      </form>
+    <% } %>
+
+    <form method="POST" action="/logout">
+      <button type="submit" class="secondary">Log out</button>
+    </form>
+  </div>
+</body>
+</html>
